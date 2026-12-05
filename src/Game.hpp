@@ -9,7 +9,7 @@ public:
     void run();
 private:
     // View
-    static constexpr sf::Vector2f viewSize = {128.f, 72.f}; // 16 x 9 players
+    static constexpr sf::Vector2f viewSize = {192.f, 108.f}; // 128x72 * 1.5, 24x13.5 players
     static constexpr float scale = 4.f;
     sf::View gameView;
 
