@@ -4,7 +4,8 @@
 
 
 Player::Player(float windowSizeY)
-    : pos({8.f, windowSizeY - (8.f + size.y)}) 
+    : pos({8.f, windowSizeY - (8.f + size.y)}),
+    rect(size) 
 {
     // Player
     rect.setPosition(pos);
