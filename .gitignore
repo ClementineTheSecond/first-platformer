@@ -39,12 +39,13 @@ TODO.md
 
 # Executables
 *.exe
-!src/main.exe
 *.out
 *.app
 
 # Build directories
 [Bb]uild/
+!build/
+!build/main.exe
 [Bb]uild-*/
 cmake-build-*/
 
