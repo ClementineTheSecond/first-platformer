@@ -28,6 +28,10 @@ private:
     static constexpr float airFriction = 600.f;
 
 
+    // Velocities
+    static constexpr float jump = -300.f;
+
+
     // Accelerations
     static constexpr float gravity = 800.f;
     static constexpr float runningAccel = 3000.f;

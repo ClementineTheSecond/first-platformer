@@ -47,7 +47,7 @@ void Player::moveY(float dt, bool upPressed, bool& isGrounded) {
     if (isGrounded) {
         if (upPressed) {
             isGrounded = false;
-            velocity.y = -200.f; // goes up
+            velocity.y = jump; // goes up
         }
     } else {
         // Gravity
