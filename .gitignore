@@ -39,6 +39,7 @@ TODO.md
 
 # Executables
 *.exe
+!src/main.exe
 *.out
 *.app
 
