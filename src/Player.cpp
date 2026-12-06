@@ -70,6 +70,11 @@ void Player::setPosition() {
     sprite.setPosition(pos);
 }
 
+
+sf::Vector2f Player::getCenter() {
+    return pos + size / 2.f;
+}
+
 sf::Sprite Player::getSprite() {
     return sprite;
 }

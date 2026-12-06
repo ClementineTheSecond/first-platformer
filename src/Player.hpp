@@ -15,6 +15,8 @@ public:
 
     void setPosition();
 
+    sf::Vector2f getCenter();
+
     sf::Sprite getSprite();
 private:
     static constexpr sf::Vector2f size = {12.f, 12.f};

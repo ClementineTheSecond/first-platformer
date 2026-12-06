@@ -5,7 +5,7 @@
 
 Game::Game()
     : window(sf::VideoMode(static_cast<sf::Vector2u>(windowSize)), "First Platformer"),
-    gameView(sf::FloatRect({0.f, 0.f}, viewSize)),
+    view(sf::FloatRect({0.f, 0.f}, viewSize)),
     player(windowSize.y, am.playerSpr)
 {
     // Window
@@ -13,7 +13,7 @@ Game::Game()
     
 
     // View
-    window.setView(gameView);
+    window.setView(view);
 }
 
 void Game::run() {
@@ -24,51 +24,80 @@ void Game::run() {
 
 
         // Input Loop
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) window.close();
-        }
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Left)) {
-            leftPressed = true;
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Right)) {
-            rightPressed = true;
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Up)) {
-            upPressed = true;
-        }
+        input();
 
 
         // Tick Loop
         while (accumulator >= deltaTime) {
-            accumulator -= deltaTime;
-
-
-            // X
-            player.moveX(dt, leftPressed, rightPressed, isGrounded);
-
-            // Y
-            player.moveY(dt, upPressed, isGrounded);
-            
-            // Ground
-            isGrounded = player.hasHitGround(viewSize.y);
-
-
-            // Visuals
-            player.setPosition();
-
-            // Resetting
-            leftPressed = false;
-            rightPressed = false;
-            upPressed = false;
+            update();
         }
 
 
         // Render
-        window.clear(sf::Color::Black);
-
-        window.draw(player.getSprite());
-
-        window.display();
+        render();
     }
+}
+
+void Game::input() {
+    while (const std::optional event = window.pollEvent()) {
+        if (event->is<sf::Event::Closed>()) window.close();
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Left)) {
+        leftPressed = true;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Right)) {
+        rightPressed = true;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Up)) {
+        upPressed = true;
+    }
+}
+
+void Game::update() {
+    accumulator -= deltaTime;
+
+
+    // X
+    player.moveX(dt, leftPressed, rightPressed, isGrounded);
+
+
+    // Y
+    player.moveY(dt, upPressed, isGrounded);
+    
+
+    // Ground
+    isGrounded = player.hasHitGround(viewSize.y);
+
+
+    // Visuals
+    player.setPosition();
+
+    
+    // View
+    sf::Vector2f playerCenter = player.getCenter();
+    sf::Vector2f viewCenter = view.getCenter();
+    if (viewCenter.x - playerCenter.x > viewSize.x * 0.4f) {
+        viewCenter.x = playerCenter.x + viewSize.x * 0.4f;
+    }
+    if (playerCenter.x - viewCenter.x > viewSize.x * 0.4f) {
+        viewCenter.x = playerCenter.x - viewSize.x * 0.4f;
+    }
+    view.setCenter(viewCenter);
+
+
+    // Resetting
+    leftPressed = false;
+    rightPressed = false;
+    upPressed = false;
+}
+
+void Game::render() {
+    window.clear(sf::Color::Black);
+
+    window.setView(view);
+
+    window.draw(player.getSprite());
+
+    window.display();
 }
