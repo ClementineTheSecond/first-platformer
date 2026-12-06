@@ -3,13 +3,12 @@
 #include <cmath>
 
 
-Player::Player(float windowSizeY)
-    : pos({8.f, windowSizeY - (8.f + size.y)}),
-    rect(size) 
+Player::Player(float windowSizeY, sf::Sprite& spr)
+    : pos({12.f, windowSizeY - size.y}),
+    sprite(spr)
 {
-    // Player
-    rect.setPosition(pos);
-    rect.setFillColor(sf::Color::White);
+    // Sprite
+    sprite.setPosition(pos);
 }
 
 
@@ -68,10 +67,9 @@ bool Player::hasHitGround(float viewSizeY) {
 
 
 void Player::setPosition() {
-    rect.setPosition(pos);
+    sprite.setPosition(pos);
 }
 
-
-sf::RectangleShape Player::getSprite() const {
-    return rect;
+sf::Sprite Player::getSprite() {
+    return sprite;
 }

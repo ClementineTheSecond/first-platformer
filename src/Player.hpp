@@ -4,7 +4,7 @@
 
 class Player {
 public:
-    Player(float windowSizeY);
+    Player(float windowSizeY, sf::Sprite& sprite);
     
     void moveX(float dt, bool leftPressed, bool rightPressed, bool isGrounded);
     void applyFriction(float dt, float friction);
@@ -15,12 +15,12 @@ public:
 
     void setPosition();
 
-    sf::RectangleShape getSprite() const;
+    sf::Sprite getSprite();
 private:
-    static constexpr sf::Vector2f size = {8.f, 8.f};
+    static constexpr sf::Vector2f size = {12.f, 12.f};
     sf::Vector2f pos;
     sf::Vector2f velocity;
-    sf::RectangleShape rect; // rectangle for now; sprite later
+    sf::Sprite sprite;
 
 
     // Friction
@@ -29,7 +29,7 @@ private:
 
 
     // Velocities
-    static constexpr float jump = -300.f;
+    static constexpr float jump = -250.f;
 
 
     // Accelerations

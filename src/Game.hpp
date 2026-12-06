@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Player.hpp"
+#include "AssetManager.hpp"
 
 #include <SFML/Graphics.hpp>
 #include <string>
@@ -20,6 +21,10 @@ private:
     static constexpr sf::Vector2f windowSize = viewSize * scale;
     sf::RenderWindow window;
 
+
+    // Asset Manager
+    AssetManager am;
+    
 
     // Square Player
     Player player;
