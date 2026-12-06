@@ -1,13 +1,12 @@
-#include <SFML/Graphics.hpp>
+#include "Game.hpp"
+
 #include <optional>
 #include <cmath>
-
-#include "Game.hpp"
 
 Game::Game()
     : window(sf::VideoMode(static_cast<sf::Vector2u>(windowSize)), "Game Template"),
     gameView(sf::FloatRect({0.f, 0.f}, viewSize)),
-    player(playerSize)
+    player(windowSize.y)
 {
     // Window
     window.setFramerateLimit(120);
@@ -15,11 +14,6 @@ Game::Game()
 
     // View
     window.setView(gameView);
-
-
-    // Player
-    player.setPosition(playerPos);
-    player.setFillColor(sf::Color::White);
 }
 
 void Game::run() {
@@ -51,54 +45,17 @@ void Game::run() {
 
 
             // X
-            if (leftPressed) {
-                if (!rightPressed) {
-                    playerVelocity.x = std::max(-200.f, playerVelocity.x - runningAccel * dt);
-                }
-            } else {
-                if (rightPressed) {
-                    playerVelocity.x = std::min(200.f, playerVelocity.x + runningAccel * dt);
-                } else {
-                    // use a function here instead
-                    if (isGrounded) {
-                        friction = groundFriction;
-                    } else {
-                        friction = airFriction;
-                    }
-                    if (playerVelocity.x > 0.f) {
-                        playerVelocity.x = std::max(0.f, playerVelocity.x - friction);
-                    }
-                    if (playerVelocity.x < 0.f) {
-                        playerVelocity.x = std::min(0.f, playerVelocity.x + friction);
-                    }
-                }
-            }
-
-            playerPos.x += playerVelocity.x * dt;
+            player.moveX(dt, leftPressed, rightPressed, isGrounded);
 
             // Y
-            if (isGrounded) {
-                if (upPressed) {
-                    isGrounded = false;
-                    playerVelocity.y = -200.f; // goes up
-                }
-            } else {
-                // gravity
-                playerVelocity.y += gravity * dt; // goes down
-            }
-
-            playerPos.y += playerVelocity.y * dt;
+            player.moveY(dt, upPressed, isGrounded);
             
             // Ground
-            if (playerPos.y > (viewSize.y - playerSize.y)) {
-                playerPos.y = viewSize.y - playerSize.y;
-                playerVelocity.y = 0.f;
-                isGrounded = true;
-            }
+            isGrounded = player.hasHitGround(viewSize.y);
 
 
             // Visuals
-            player.setPosition(playerPos);
+            player.setPosition();
 
             // Resetting
             leftPressed = false;
@@ -109,7 +66,9 @@ void Game::run() {
 
         // Render
         window.clear(sf::Color::Black);
-        window.draw(player);
+
+        window.draw(player.getSprite());
+
         window.display();
     }
 }
