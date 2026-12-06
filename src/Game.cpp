@@ -4,7 +4,7 @@
 #include <cmath>
 
 Game::Game()
-    : window(sf::VideoMode(static_cast<sf::Vector2u>(windowSize)), "Game Template"),
+    : window(sf::VideoMode(static_cast<sf::Vector2u>(windowSize)), "First Platformer"),
     gameView(sf::FloatRect({0.f, 0.f}, viewSize)),
     player(windowSize.y)
 {
