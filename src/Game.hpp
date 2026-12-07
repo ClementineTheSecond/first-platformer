@@ -2,6 +2,7 @@
 
 #include "Player.hpp"
 #include "AssetManager.hpp"
+#include "Levels.hpp"
 
 #include <SFML/Graphics.hpp>
 #include <string>
@@ -27,6 +28,10 @@ private:
 
     // Asset Manager
     AssetManager am;
+
+
+    // Levels
+    Levels levels;
     
 
     // Square Player

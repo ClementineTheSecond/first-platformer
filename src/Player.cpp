@@ -4,7 +4,7 @@
 
 
 Player::Player(float windowSizeY, sf::Sprite& spr)
-    : pos({12.f, windowSizeY - size.y}),
+    : pos({100.f, windowSizeY - size.y}),
     sprite(spr)
 {
     // Sprite

@@ -8,4 +8,6 @@ public:
 
     sf::Texture playerTex;
     sf::Sprite playerSpr;
+
+    sf::Texture testingTileset;
 };

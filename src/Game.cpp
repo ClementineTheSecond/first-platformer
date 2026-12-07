@@ -97,6 +97,10 @@ void Game::render() {
 
     window.setView(view);
 
+    for (const auto& item : levels.testing.arrays) {
+        window.draw(item, &am.testingTileset);
+    }
+
     window.draw(player.getSprite());
 
     window.display();
