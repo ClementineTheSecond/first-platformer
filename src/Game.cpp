@@ -61,13 +61,14 @@ void Game::update() {
     // X
     float remainingTimeX = dt;
     while (remainingTimeX > 0.f) {
+        player.velocityX(dt, leftPressed, rightPressed);
         float timeStep = player.findCollisionX(remainingTimeX, levels.testing.map, levels.testing.cols);
         if (timeStep < 0.f) {
             // No Collision
-            player.moveX(remainingTimeX, leftPressed, rightPressed);
+            player.moveX(remainingTimeX);
             break;
         } else {
-            player.moveX(timeStep, leftPressed, rightPressed);
+            player.moveX(timeStep);
             player.handleCollisionX();
             remainingTimeX -= timeStep;
         }
@@ -77,13 +78,14 @@ void Game::update() {
     // Y
     float remainingTimeY = dt;
     while (remainingTimeY > 0.f) {
+        player.velocityY(dt, upPressed);
         float timeStep = player.findCollisionY(remainingTimeY, levels.testing.map, levels.testing.cols);
         if (timeStep < 0.f) {
             // No Collision
-            player.moveY(remainingTimeY, upPressed);
+            player.moveY(remainingTimeY);
             break;
         } else {
-            player.moveY(timeStep, upPressed);
+            player.moveY(timeStep);
             player.handleCollisionY();
             remainingTimeY -= timeStep;
         }

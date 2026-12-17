@@ -6,12 +6,14 @@ class Player {
 public:
     Player(float windowSizeY, sf::Sprite& sprite);
     
-    void moveX(float dt, bool leftPressed, bool rightPressed);
+    void moveX(float dt);
+    void velocityX(float dt, bool leftPressed, bool rightPressed);
     void applyFriction(float dt, float friction);
     float findCollisionX(float dt, const std::vector<int>& map, int cols);
     void handleCollisionX();
     
-    void moveY(float dt, bool upPressed);
+    void moveY(float dt);
+    void velocityY(float dt, bool upPressed);
     float findCollisionY(float dt, const std::vector<int>& map, int cols);
     void handleCollisionY();
 
@@ -47,4 +49,8 @@ private:
 
     // Tile
     static constexpr float tileSize = 8.f;
+
+
+    // "Skin" eps
+    static constexpr float eps = 1E-2f;
 };
