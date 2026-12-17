@@ -8,11 +8,11 @@ public:
     
     void moveX(float dt, bool leftPressed, bool rightPressed);
     void applyFriction(float dt, float friction);
-    float findCollisionX(float dt, const std::vector<int>& map);
+    float findCollisionX(float dt, const std::vector<int>& map, int cols);
     void handleCollisionX();
     
     void moveY(float dt, bool upPressed);
-    float findCollisionY(float dt, const std::vector<int>& map);
+    float findCollisionY(float dt, const std::vector<int>& map, int cols);
     void handleCollisionY();
 
     void setPosition();
