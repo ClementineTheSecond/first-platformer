@@ -9,12 +9,12 @@ public:
     void moveX(float dt);
     void velocityX(float dt, bool leftPressed, bool rightPressed);
     void applyFriction(float dt, float friction);
-    float findCollisionX(float dt, const std::vector<int>& map, int cols);
+    float findCollisionX(float dt, const std::vector<int>& data, int cols);
     void handleCollisionX();
     
     void moveY(float dt);
     void velocityY(float dt, bool upPressed);
-    float findCollisionY(float dt, const std::vector<int>& map, int cols);
+    float findCollisionY(float dt, const std::vector<int>& data, int cols);
     void handleCollisionY();
     void allowFall();
 
@@ -30,17 +30,18 @@ private:
 
 
     // Friction
-    static constexpr float groundFriction = 3000.f;
-    static constexpr float airFriction = 600.f;
+    static constexpr float groundFriction = 18000.f;
+    static constexpr float airFriction = 400.f;
 
 
     // Velocities
     static constexpr float jump = -250.f;
+    static constexpr float runningSpeed = 150.f;
 
 
     // Accelerations
     static constexpr float gravity = 800.f;
-    static constexpr float runningAccel = 3000.f;
+    static constexpr float runningAccel = 2000.f;
 
     
     // Collisions

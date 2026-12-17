@@ -2,16 +2,18 @@
 #include <stdexcept>
 
 AssetManager::AssetManager()
-    : playerTex(),
+    : playerTex(), testingTileset(), basicKillTileset(),
     playerSpr(playerTex)
 {
-    
-    if (!playerTex.loadFromFile("../assets/textures/fox-sitting.png")) {
-        throw std::runtime_error("Failed to load texture");
-    }
+    loadFile(playerTex, "textures/fox-sitting.png");
     playerSpr.setTexture(playerTex, true);
 
-    if (!testingTileset.loadFromFile("../assets/tilesets/testing-tileset.png")) {
-        throw std::runtime_error("Failed to load texture");
+    loadFile(testingTileset, "tilesets/testing-tileset.png");
+    loadFile(basicKillTileset, "tilesets/basic+kill.png");
+}
+
+void AssetManager::loadFile(sf::Texture& texture, std::string fileName) {
+    if (!texture.loadFromFile("../assets/" + fileName)) {
+        throw std::runtime_error("Failed to load texture " + fileName);
     }
 }

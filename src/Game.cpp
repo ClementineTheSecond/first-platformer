@@ -62,8 +62,12 @@ void Game::update() {
     float remainingTimeX = dt;
     while (remainingTimeX > 0.f) {
         player.velocityX(dt, leftPressed, rightPressed);
-        float timeStep = player.findCollisionX(remainingTimeX, levels.testing.map, levels.testing.cols);
+        float timeStep = player.findCollisionX(remainingTimeX, levels.daniver1.data, levels.daniver1.cols);
         if (timeStep < 0.f) {
+            if (timeStep < -5.f) {
+                // Kill Player
+                window.close();
+            }
             // No Collision
             player.moveX(remainingTimeX);
             break;
@@ -79,8 +83,12 @@ void Game::update() {
     float remainingTimeY = dt;
     while (remainingTimeY > 0.f) {
         player.velocityY(dt, upPressed);
-        float timeStep = player.findCollisionY(remainingTimeY, levels.testing.map, levels.testing.cols);
+        float timeStep = player.findCollisionY(remainingTimeY, levels.daniver1.data, levels.daniver1.cols);
         if (timeStep < 0.f) {
+            if (timeStep < -5.f) {
+                // Kill Player
+                window.close();
+            }
             // No Collision
             player.allowFall();
             player.moveY(remainingTimeY);
@@ -120,8 +128,8 @@ void Game::render() {
 
     window.setView(view);
 
-    for (const auto& item : levels.testing.arrays) {
-        window.draw(item, &am.testingTileset);
+    for (const auto& item : levels.daniver1.visual) {
+        window.draw(item, &am.basicKillTileset);
     }
 
     window.draw(player.getSprite());

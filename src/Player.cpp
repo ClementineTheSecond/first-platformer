@@ -4,7 +4,7 @@
 
 
 Player::Player(float viewSizeY, sf::Sprite& spr)
-    : pos({40.f, 40.f}),
+    : pos({8.f, 0.f}),
     sprite(spr)
 {
     // Sprite
@@ -23,11 +23,11 @@ void Player::velocityX(float dt, bool leftPressed, bool rightPressed) {
     } else {
         if (leftPressed) {
             if (!rightPressed) {
-                velocity.x = std::max(-200.f, velocity.x - runningAccel * dt);
+                velocity.x = std::max(-runningSpeed, velocity.x - runningAccel * dt);
             }
         } else {
             if (rightPressed) {
-                velocity.x = std::min(200.f, velocity.x + runningAccel * dt);
+                velocity.x = std::min(runningSpeed, velocity.x + runningAccel * dt);
             } else {
                 // No Buttons Pressed
                 if (isGrounded) {
@@ -49,9 +49,9 @@ void Player::applyFriction(float dt, float friction) {
     }
 }
 
-float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
-    for (std::size_t i = 0; i < map.size(); ++i) {
-        if (map[i] != 0) {
+float Player::findCollisionX(float dt, const std::vector<int>& data, int cols) {
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        if (data[i] != 0) {
             float tileX = (i % cols) * tileSize;
             float tileY = (i / cols) * tileSize;
             
@@ -62,7 +62,11 @@ float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
                     && pos.y + size.y > tileY + eps
                     && pos.y < tileY + tileSize - eps)
                 {
-                    return (tileX - (pos.x + size.x)) / velocity.x;
+                    if (data[i] == 1) {
+                        return (tileX - (pos.x + size.x)) / velocity.x;
+                    } else if (data[i] == 2) {
+                        return -10.f; // Kill Player
+                    }
                 }
             } else if (velocity.x < 0.f) {
                 if (nextPosX < tileX + tileSize
@@ -70,7 +74,11 @@ float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
                     && pos.y + size.y > tileY + eps
                     && pos.y < tileY + tileSize - eps)
                 {
-                    return ((tileX + tileSize) - pos.x) / velocity.x;
+                    if (data[i] == 1) {
+                        return ((tileX + tileSize) - pos.x) / velocity.x;
+                    } else if (data[i] == 2) {
+                        return -10.f; // Kill Player
+                    }
                 }
             }
         }
@@ -101,9 +109,9 @@ void Player::velocityY(float dt, bool upPressed) {
 }
 
 
-float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
-    for (std::size_t i = 0; i < map.size(); ++i) {
-        if (map[i] != 0) {
+float Player::findCollisionY(float dt, const std::vector<int>& data, int cols) {
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        if (data[i] != 0) {
             float tileX = (i % cols) * tileSize;
             float tileY = (i / cols) * tileSize;
             
@@ -114,7 +122,11 @@ float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
                     && pos.x + size.x > tileX + eps
                     && pos.x < tileX + tileSize - eps)
                 {
-                    return (tileY - (pos.y + size.y)) / velocity.y;
+                    if (data[i] == 1) {
+                        return (tileY - (pos.y + size.y)) / velocity.y;
+                    } else if (data[i] == 2) {
+                        return -10.f; // Kill Player
+                    }
                 }
             } else if (velocity.y < 0.f) {
                 if (nextPosY < tileY + tileSize
@@ -122,7 +134,11 @@ float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
                     && pos.x + size.x > tileX + eps
                     && pos.x < tileX + tileSize - eps)
                 {
-                    return ((tileY + tileSize) - pos.y) / velocity.y;
+                    if (data[i] == 1) {
+                        return ((tileY + tileSize) - pos.y) / velocity.y;
+                    } else if (data[i] == 2) {
+                        return -10.f; // Kill Player
+                    }
                 }
             }
         }
