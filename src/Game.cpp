@@ -6,7 +6,7 @@
 Game::Game()
     : window(sf::VideoMode(static_cast<sf::Vector2u>(windowSize)), "First Platformer"),
     view(sf::FloatRect({0.f, 0.f}, viewSize)),
-    player(windowSize.y, am.playerSpr)
+    player(viewSize.y, am.playerSpr)
 {
     // Window
     window.setFramerateLimit(120);
@@ -65,6 +65,7 @@ void Game::update() {
         if (timeStep < 0.f) {
             // No Collision
             player.moveX(remainingTimeX, leftPressed, rightPressed);
+            break;
         } else {
             player.moveX(timeStep, leftPressed, rightPressed);
             player.handleCollisionX();
@@ -80,8 +81,10 @@ void Game::update() {
         if (timeStep < 0.f) {
             // No Collision
             player.moveY(remainingTimeY, upPressed);
+            break;
         } else {
             player.moveY(timeStep, upPressed);
+            player.handleCollisionY();
             remainingTimeY -= timeStep;
         }
     }

@@ -40,6 +40,11 @@ private:
     static constexpr float runningAccel = 3000.f;
 
     
-    // IsGrounded
+    // Collisions
     bool isGrounded = false;
+    bool hitWall = false;
+
+
+    // Tile
+    static constexpr float tileSize = 8.f;
 };

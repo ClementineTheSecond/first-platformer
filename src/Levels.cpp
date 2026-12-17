@@ -32,8 +32,8 @@ Levels::Levels()
     for (int i = 0; i < testing.textures; i++) {
         for (std::size_t j = 0; j < testing.map.size(); j++) {
             if (testing.map[j] == i + 1) {
-                unsigned int y = j / 24;
-                unsigned int x = j - y * 24;
+                unsigned int y = j / testing.cols;
+                unsigned int x = j - y * testing.cols;
                 
                 float leftPos = x * tileSize;
                 float rightPos = leftPos + tileSize;

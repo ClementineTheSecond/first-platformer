@@ -3,8 +3,8 @@
 #include <cmath>
 
 
-Player::Player(float windowSizeY, sf::Sprite& spr)
-    : pos({100.f, windowSizeY - size.y}),
+Player::Player(float viewSizeY, sf::Sprite& spr)
+    : pos({40.f, 40.f}),
     sprite(spr)
 {
     // Sprite
@@ -13,23 +13,28 @@ Player::Player(float windowSizeY, sf::Sprite& spr)
 
 
 void Player::moveX(float dt, bool leftPressed, bool rightPressed) {
-    if (leftPressed) {
-        if (!rightPressed) {
-            velocity.x = std::max(-200.f, velocity.x - runningAccel * dt);
-        }
+    if (hitWall) {
+        velocity.x = 0.f;
+        hitWall = false;
     } else {
-        if (rightPressed) {
-            velocity.x = std::min(200.f, velocity.x + runningAccel * dt);
+        if (leftPressed) {
+            if (!rightPressed) {
+                velocity.x = std::max(-200.f, velocity.x - runningAccel * dt);
+            }
         } else {
-            if (isGrounded) {
-                applyFriction(dt, groundFriction);
+            if (rightPressed) {
+                velocity.x = std::min(200.f, velocity.x + runningAccel * dt);
             } else {
-                applyFriction(dt, airFriction);
+                if (isGrounded) {
+                    applyFriction(dt, groundFriction);
+                } else {
+                    applyFriction(dt, airFriction);
+                }
             }
         }
     }
-
     pos.x += velocity.x * dt;
+    // check that player is still on ground
 }
 
 void Player::applyFriction(float dt, float friction) {
@@ -44,15 +49,15 @@ void Player::applyFriction(float dt, float friction) {
 float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
     for (std::size_t i = 0; i < map.size(); ++i) {
         if (map[i] != 0) {
-            float tileX = (i % cols) * 8.f;
-            float tileY = (i / cols) * 8.f;
+            float tileX = (i % cols) * tileSize;
+            float tileY = (i / cols) * tileSize;
             
             float nextPosX = pos.x + velocity.x * dt;
             if (velocity.x > 0.f) {
                 if (nextPosX + size.x > tileX
                     && pos.x + size.x <= tileX
                     && pos.y + size.y > tileY
-                    && pos.y < tileY + size.y)
+                    && pos.y < tileY + tileSize)
                 {
                     return (tileX - (pos.x + size.x)) / velocity.x;
                 }
@@ -60,9 +65,9 @@ float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
                 if (nextPosX < tileX + size.x
                     && pos.x >= tileX + size.x
                     && pos.y + size.y > tileY
-                    && pos.y < tileY + size.y)
+                    && pos.y < tileY + tileSize)
                 {
-                    return (tileX + size.x - pos.x) / velocity.x;
+                    return ((tileX + tileSize) - pos.x) / velocity.x;
                 }
             }
         }
@@ -71,6 +76,7 @@ float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
 }
 
 void Player::handleCollisionX() {
+    hitWall = true;
     velocity.x = 0.f;
 }
 
@@ -92,26 +98,25 @@ void Player::moveY(float dt, bool upPressed) {
 float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
     for (std::size_t i = 0; i < map.size(); ++i) {
         if (map[i] != 0) {
-            float tileX = (i % cols) * 8.f;
-            float tileY = (i / cols) * 8.f;
+            float tileX = (i % cols) * tileSize;
+            float tileY = (i / cols) * tileSize;
             
             float nextPosY = pos.y + velocity.y * dt;
             if (velocity.y > 0.f) {
                 if (nextPosY + size.y > tileY
                     && pos.y + size.y <= tileY
                     && pos.x + size.x > tileX
-                    && pos.x < tileX + size.x)
+                    && pos.x < tileX + tileSize)
                 {
-                    
                     return (tileY - (pos.y + size.y)) / velocity.y;
                 }
             } else if (velocity.y < 0.f) {
                 if (nextPosY < tileY + size.y
                     && pos.y >= tileY + size.y
                     && pos.x + size.x > tileX
-                    && pos.x < tileX + size.x)
+                    && pos.x < tileX + tileSize)
                 {
-                    return (tileY + size.y - pos.y) / velocity.y;
+                    return ((tileY + tileSize) - pos.y) / velocity.y;
                 }
             }
         }
@@ -119,7 +124,7 @@ float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
     return -1.f; // No collision
 }
 
-float Player::handleCollisionY() {
+void Player::handleCollisionY() {
     if (velocity.y > 0.f) {
         isGrounded = true;
     }
