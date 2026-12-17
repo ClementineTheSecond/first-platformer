@@ -82,6 +82,7 @@ void Game::update() {
         float timeStep = player.findCollisionY(remainingTimeY, levels.testing.map, levels.testing.cols);
         if (timeStep < 0.f) {
             // No Collision
+            player.allowFall();
             player.moveY(remainingTimeY);
             break;
         } else {

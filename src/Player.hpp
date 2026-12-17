@@ -16,6 +16,7 @@ public:
     void velocityY(float dt, bool upPressed);
     float findCollisionY(float dt, const std::vector<int>& map, int cols);
     void handleCollisionY();
+    void allowFall();
 
     void setPosition();
 

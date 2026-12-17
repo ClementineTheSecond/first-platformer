@@ -137,6 +137,10 @@ void Player::handleCollisionY() {
     velocity.y = 0.f;
 }
 
+void Player::allowFall() {
+    isGrounded = false;
+}
+
 
 void Player::setPosition() {
     sprite.setPosition(pos);
