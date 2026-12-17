@@ -12,7 +12,7 @@ Player::Player(float windowSizeY, sf::Sprite& spr)
 }
 
 
-void Player::moveX(float dt, bool leftPressed, bool rightPressed, bool isGrounded) {
+void Player::moveX(float dt, bool leftPressed, bool rightPressed) {
     if (leftPressed) {
         if (!rightPressed) {
             velocity.x = std::max(-200.f, velocity.x - runningAccel * dt);
@@ -41,8 +41,41 @@ void Player::applyFriction(float dt, float friction) {
     }
 }
 
+float Player::findCollisionX(float dt, const std::vector<int>& map, int cols) {
+    for (std::size_t i = 0; i < map.size(); ++i) {
+        if (map[i] != 0) {
+            float tileX = (i % cols) * 8.f;
+            float tileY = (i / cols) * 8.f;
+            
+            float nextPosX = pos.x + velocity.x * dt;
+            if (velocity.x > 0.f) {
+                if (nextPosX + size.x > tileX
+                    && pos.x + size.x <= tileX
+                    && pos.y + size.y > tileY
+                    && pos.y < tileY + size.y)
+                {
+                    return (tileX - (pos.x + size.x)) / velocity.x;
+                }
+            } else if (velocity.x < 0.f) {
+                if (nextPosX < tileX + size.x
+                    && pos.x >= tileX + size.x
+                    && pos.y + size.y > tileY
+                    && pos.y < tileY + size.y)
+                {
+                    return (tileX + size.x - pos.x) / velocity.x;
+                }
+            }
+        }
+    }
+    return -1.f; // No collision
+}
 
-void Player::moveY(float dt, bool upPressed, bool& isGrounded) {
+void Player::handleCollisionX() {
+    velocity.x = 0.f;
+}
+
+
+void Player::moveY(float dt, bool upPressed) {
     if (isGrounded) {
         if (upPressed) {
             isGrounded = false;
@@ -56,13 +89,41 @@ void Player::moveY(float dt, bool upPressed, bool& isGrounded) {
     pos.y += velocity.y * dt;
 }
 
-bool Player::hasHitGround(float viewSizeY) {
-    if (pos.y > (viewSizeY - size.y)) {
-        pos.y = viewSizeY - size.y;
-        velocity.y = 0.f;
-        return true; // isGrounded
+float Player::findCollisionY(float dt, const std::vector<int>& map, int cols) {
+    for (std::size_t i = 0; i < map.size(); ++i) {
+        if (map[i] != 0) {
+            float tileX = (i % cols) * 8.f;
+            float tileY = (i / cols) * 8.f;
+            
+            float nextPosY = pos.y + velocity.y * dt;
+            if (velocity.y > 0.f) {
+                if (nextPosY + size.y > tileY
+                    && pos.y + size.y <= tileY
+                    && pos.x + size.x > tileX
+                    && pos.x < tileX + size.x)
+                {
+                    
+                    return (tileY - (pos.y + size.y)) / velocity.y;
+                }
+            } else if (velocity.y < 0.f) {
+                if (nextPosY < tileY + size.y
+                    && pos.y >= tileY + size.y
+                    && pos.x + size.x > tileX
+                    && pos.x < tileX + size.x)
+                {
+                    return (tileY + size.y - pos.y) / velocity.y;
+                }
+            }
+        }
     }
-    return false; // isGrounded
+    return -1.f; // No collision
+}
+
+float Player::handleCollisionY() {
+    if (velocity.y > 0.f) {
+        isGrounded = true;
+    }
+    velocity.y = 0.f;
 }
 
 

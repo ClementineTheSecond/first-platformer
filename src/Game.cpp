@@ -59,17 +59,34 @@ void Game::update() {
 
 
     // X
-    player.moveX(dt, leftPressed, rightPressed, isGrounded);
+    float remainingTimeX = dt;
+    while (remainingTimeX > 0.f) {
+        float timeStep = player.findCollisionX(remainingTimeX, levels.testing.map, levels.cols);
+        if (timeStep < 0.f) {
+            // No Collision
+            player.moveX(remainingTimeX, leftPressed, rightPressed);
+        } else {
+            player.moveX(timeStep, leftPressed, rightPressed);
+            player.handleCollisionX();
+            remainingTimeX -= timeStep;
+        }
+    }
 
 
     // Y
-    player.moveY(dt, upPressed, isGrounded);
+    float remainingTimeY = dt;
+    while (remainingTimeY > 0.f) {
+        float timeStep = player.findCollisionY(remainingTimeY, levels.testing.map);
+        if (timeStep < 0.f) {
+            // No Collision
+            player.moveY(remainingTimeY, upPressed);
+        } else {
+            player.moveY(timeStep, upPressed);
+            remainingTimeY -= timeStep;
+        }
+    }
+
     
-
-    // Ground
-    isGrounded = player.hasHitGround(viewSize.y);
-
-
     // Visuals
     player.setPosition();
 

@@ -9,6 +9,8 @@ public:
         std::vector<int> map;
         std::vector<sf::VertexArray> arrays;
         int textures;
+        int cols;
+        int rows;
 
         Level(int cols, int rows, int textures);
     };

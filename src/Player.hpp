@@ -6,17 +6,18 @@ class Player {
 public:
     Player(float windowSizeY, sf::Sprite& sprite);
     
-    void moveX(float dt, bool leftPressed, bool rightPressed, bool isGrounded);
+    void moveX(float dt, bool leftPressed, bool rightPressed);
     void applyFriction(float dt, float friction);
+    float findCollisionX(float dt, const std::vector<int>& map);
+    void handleCollisionX();
     
-    void moveY(float dt, bool upPressed, bool& isGrounded);
-
-    bool hasHitGround(float viewSizeY);
+    void moveY(float dt, bool upPressed);
+    float findCollisionY(float dt, const std::vector<int>& map);
+    void handleCollisionY();
 
     void setPosition();
 
     sf::Vector2f getCenter();
-
     sf::Sprite getSprite();
 private:
     static constexpr sf::Vector2f size = {12.f, 12.f};
@@ -37,4 +38,8 @@ private:
     // Accelerations
     static constexpr float gravity = 800.f;
     static constexpr float runningAccel = 3000.f;
+
+    
+    // IsGrounded
+    bool isGrounded = false;
 };

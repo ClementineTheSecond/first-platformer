@@ -1,7 +1,7 @@
 #include "Levels.hpp"
 
 Levels::Level::Level(int cols, int rows, int textures)
-    : textures(textures)
+    : textures(textures), cols(cols), rows(rows)
  {
     for (int i = 0; i < textures; i++) {
         sf::VertexArray quadArray(sf::PrimitiveType::Triangles, cols * rows * 6);

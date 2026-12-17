@@ -42,10 +42,7 @@ private:
     bool leftPressed = false;
     bool rightPressed = false;
     bool upPressed = false;
-    
 
-    // Gravity and Jumping
-    bool isGrounded = false;
 
     // Clock
     static constexpr sf::Time deltaTime = sf::seconds(1.f / 60.f);
