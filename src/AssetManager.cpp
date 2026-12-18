@@ -10,6 +10,7 @@ AssetManager::AssetManager()
 
     loadFile(testingTileset, "tilesets/testing-tileset.png");
     loadFile(basicKillTileset, "tilesets/basic+kill.png");
+    loadFile(grassTEMPORARY, "tilesets/grass-temporary-tileset.png");
 }
 
 void AssetManager::loadFile(sf::Texture& texture, std::string fileName) {

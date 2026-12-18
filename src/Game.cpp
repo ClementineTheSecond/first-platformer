@@ -129,7 +129,7 @@ void Game::render() {
     window.setView(view);
 
     for (const auto& item : levels.daniver1.visual) {
-        window.draw(item, &am.basicKillTileset);
+        window.draw(item, &am.grassTEMPORARY);
     }
 
     window.draw(player.getSprite());

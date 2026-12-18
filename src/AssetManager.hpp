@@ -13,4 +13,6 @@ public:
 
     sf::Texture testingTileset;
     sf::Texture basicKillTileset;
+
+    sf::Texture grassTEMPORARY;
 };
